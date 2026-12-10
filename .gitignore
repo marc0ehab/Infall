@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+.venv-*/
+
+# Build output
+build/
+dist/
+*.spec
+
+# Screenshots (F12) and other scratch
+scratch/
+
+# The music, which the game builds once and keeps
+cache/
+
+# The player's settings, which the game writes (and the spare it writes first)
+/settings.json
+/settings.json.tmp
+
+# Editors
+.vscode/
+.idea/
