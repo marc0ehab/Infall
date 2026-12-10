@@ -13,6 +13,28 @@ It was made as the course project for ECE4701 Computer Graphics.
 - **Four difficulty levels** (Cadet, Pilot, Veteran, Event Horizon) and **five ship styles**, chosen on the title screen.
 - **A how-it-works overlay** (I or Tab) pauses the game and explains each technique on 24 pages, with markers on the frozen frame.
 
+## Gameplay
+Clips from one run of the campaign, played by the autopilot the tests use, with the ship set so it can't be destroyed. The `media` folder is only for this page: the game itself loads no image files.
+
+<table>
+<tr>
+<td><img src="media/title.webp" width="360" alt="The title screen, then a run begins"><br>The title screen, then a run begins.</td>
+<td><img src="media/sector-1.webp" width="360" alt="Sector 1: flying round the hole and shooting"><br>Sector 1: slinging round the hole and shooting. After each wave the hole grows.</td>
+</tr>
+<tr>
+<td><img src="media/debris-belt.webp" width="360" alt="Sector 2: the debris belt"><br>Sector 2: a belt of rocks orbits the hole.</td>
+<td><img src="media/orbiter-falls.webp" width="360" alt="The Orbiter falls in"><br>The Orbiter falls in, an upgrade is picked, and sector 2 is clear.</td>
+</tr>
+<tr>
+<td><img src="media/pulsar-beam.webp" width="360" alt="Sector 3: the pulsar's beam"><br>Sector 3: the pulsar's beam sweeps the arena, bent round the hole like all light.</td>
+<td><img src="media/two-holes.webp" width="360" alt="Sector 4: two black holes and the Giant"><br>Sector 4: a second, smaller hole circles the first. The gold disc is the Giant.</td>
+</tr>
+<tr>
+<td><img src="media/overlay.webp" width="360" alt="The how-it-works overlay"><br>The how-it-works overlay marks each technique on the paused frame.</td>
+<td><img src="media/finale.webp" width="360" alt="The Giant breaks up and the campaign is won"><br>The Giant breaks up, and the campaign is won.</td>
+</tr>
+</table>
+
 ## Specifications
 | | |
 |---|---|
