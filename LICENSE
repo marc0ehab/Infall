@@ -1,0 +1,40 @@
+Infall Personal Use License
+
+Copyright (c) 2026 marc0ehab (https://github.com/marc0ehab). All rights reserved.
+
+Infall, meaning its source code, shaders, tests, documentation and media (the
+"Software"), is owned by the copyright holder above. This license gives you a
+few personal rights to it. Every right it does not give you is reserved.
+
+1. What you may do
+   You may download the Software, run it, study it and change it, for your own
+   personal use, on computers you own or control.
+
+2. What you may not do
+   You may not redistribute the Software or any part of it, changed or
+   unchanged, in any form and by any means. That includes publishing,
+   uploading, sharing, selling, sublicensing, hosting or mirroring it, making
+   your changes public, and putting the Software or any part of it into
+   another work that is shared with anyone else.
+
+3. Forks on GitHub
+   While the Software is in a public repository on GitHub, GitHub's Terms of
+   Service let other GitHub users view it and fork it on GitHub. This license
+   allows that and nothing more: a fork may not be used to publish changes or
+   to share the Software anywhere else.
+
+4. Ending
+   If you break these terms, your rights under this license end at once, and
+   you must delete every copy of the Software you have, changed or not.
+
+5. No warranty
+   The Software is provided "as is", without warranty of any kind. The
+   copyright holder is not liable for any claim, damage or other liability
+   arising from the Software or its use.
+
+6. Other software
+   The libraries the Software installs, listed in requirements.txt, are not
+   part of it and come under their own licenses.
+
+For any other permission, contact the copyright holder through
+https://github.com/marc0ehab.

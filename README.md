@@ -199,3 +199,6 @@ The overlay only reads the game. A marker is the pixel whose bent ray lands on t
 | `infall/input/` | keyboard, mouse and gamepad |
 | `infall/app.py`, `screens.py`, `overlay.py` | the game loop, the screens and the overlay |
 | `tests/` | the unit tests |
+
+## License
+All rights reserved. You may download Infall, run it and change it for your own use, privately, on computers you own or control. Sharing it in any form, changed or not, is not allowed. The full terms are in [LICENSE](LICENSE).
