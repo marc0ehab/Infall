@@ -47,7 +47,7 @@ Clips from one run of the campaign, played by the autopilot the tests use, with 
 | Window | 1920×1080 by default, or full screen |
 | Performance budget | 5 ms of GPU a frame at 2560×1440, and 3 ms a simulation step. A busy frame takes about 2.8 ms, and 3.9 ms at most with the companion hole in |
 | Tested on | Windows 11 with an NVIDIA RTX 5070 Laptop GPU |
-| Tests | 1,086 unit tests |
+| Tests | 1,097 unit tests |
 
 ## Running it
 You need Python 3.14 and a GPU with OpenGL 3.3. On Windows, from this folder:
@@ -62,6 +62,7 @@ The first two lines are needed once. On a laptop with both Intel graphics and an
 - `--fullscreen` fills the screen.
 - `--mute` turns the sound off, and `--no-music` leaves out only the music.
 - `--sector 3` starts every run at sector 3, and `--weapon lance` (or `pulse`) starts it with that weapon. Such runs set no best score.
+- `--boss giant` (or `orbiter`, `shade`) starts every run at that boss's wave, with its sector's hazard, to show it at once. These runs set no best score either.
 - `--tear` and `--heat` turn on two optional rules, both off by default: the tides tear apart enemies that pass too close to a hole, and the disk's flares burn the enemies near it.
 
 The first start builds the music, in about 5 s, and keeps it in `cache\`. The game saves your mode, difficulty, ship and volumes in `settings.json`. Git ignores both.
@@ -187,7 +188,7 @@ The overlay only reads the game. A marker is the pixel whose bent ray lands on t
 ```
 .venv\Scripts\python.exe -m unittest discover -s tests
 ```
-1,086 tests, in about four minutes. They need no window or GPU, and they never open a sound card. One of them checks that every heading under "How it works" above has a page in the overlay.
+1,097 tests, in about four minutes. They need no window or GPU, and they never open a sound card. One of them checks that every heading under "How it works" above has a page in the overlay.
 
 ## Layout
 | Path | What |

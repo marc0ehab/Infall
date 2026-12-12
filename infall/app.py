@@ -115,18 +115,20 @@ class Game:
 
     def __init__(self, window, width: int, height: int, plane_size: int = 4096, seed: int = 1,
                  start_state: str = TITLE, sound=None, *, settings_path: pathlib.Path | None = None,
-                 start_sector: int = 1, weapon: str | None = None, tear: bool = False, heat: bool = False):
+                 start_sector: int = 1, weapon: str | None = None, tear: bool = False, heat: bool = False,
+                 start_at_boss: bool = False):
         """settings_path: where the title's choices are kept between games (settings.py). Only the
         real game passes one; with None (the tools and tests) nothing is read or written.
         start_sector: every run starts at this sector (python -m infall --sector N); such runs
-        set no best score. weapon: every run starts with this second weapon (weapons.KEYS;
+        set no best score. start_at_boss: and at its last wave, its boss's (--boss); nor do
+        these. weapon: every run starts with this second weapon (weapons.KEYS;
         --weapon); such runs set none either. tear, heat: every run has that rule's switch on
         (Tuning.tear, Tuning.heat; --tear, --heat), which acts in the campaign only; such runs set
         none either."""
         self.window = window
         self.sound = sound                       # audio.Cues, or None for no sound at all
         self.tuning = Tuning(start_sector=start_sector, weapon=weapon,   # one Tuning for every run, so live changes stay
-                             tear=tear, heat=heat)
+                             tear=tear, heat=heat, start_at_boss=start_at_boss)
         self.seed = seed
         self.runs = 0
         self.world = World(seed=seed, tuning=self.tuning) if start_state == PLAYING else self.title_world()
@@ -215,10 +217,11 @@ class Game:
 
     def title_world(self) -> World:
         """A fresh hole behind the title. The title is laid out around the first sector's hole, so it
-        shows that one even when --sector starts the runs later, around a grown hole."""
+        shows that one even when --sector or --boss starts the runs later, around a grown hole."""
         t = self.tuning
         return World(seed=self.seed + self.runs,
-                     tuning=t if t.start_sector == 1 else dataclasses.replace(t, start_sector=1))
+                     tuning=t if t.start_sector == 1 and not t.start_at_boss
+                     else dataclasses.replace(t, start_sector=1, start_at_boss=False))
 
     def to_title(self) -> None:
         self.world = self.title_world()

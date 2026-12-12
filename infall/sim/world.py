@@ -85,6 +85,8 @@ class World:
         self.rng = np.random.default_rng(seed)               # anything that changes play
         self.fx_rng = np.random.default_rng([seed, 1])       # particles only
         first = sectors.first_wave(t.start_sector) if t.campaign else 1
+        if t.campaign and t.start_at_boss:                   # --boss: the sector's last wave, its boss's
+            first += sectors.WAVES_PER_SECTOR - 1
         # A run started at a later sector (--sector) has the hole as the waves before would have grown
         # it. The sandbox's hole starts as set; if N turns the waves on, it grows to the sector's.
         self.rs = t.rs * waves.hole_growth(first, t.hole_growth_scale) if t.waves and first > 1 else t.rs
@@ -100,7 +102,8 @@ class World:
         self.beam = beam.Beam(t.enemy_cap)                   # the pulsar's, in its sector
         self.companion = companion.Companion()               # the second hole, in its sector
         self.director = waves.Director(self.rng, t.arena_radius, first_wave=first, size=t.wave_size_scale,
-                                       gap=t.group_gap_scale, campaign=t.campaign)
+                                       gap=t.group_gap_scale, campaign=t.campaign,
+                                       open_sector=t.campaign and t.start_at_boss)
         self.events: list[Event] = []
         self.score = 0
         self.kills = 0

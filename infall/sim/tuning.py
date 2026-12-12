@@ -73,6 +73,8 @@ class Tuning:
     # step for step.
     campaign: bool = True
     start_sector: int = 1            # the run starts at this sector's first wave (python -m infall --sector N)
+    start_at_boss: bool = False      # ...or at its last wave, its boss's, with the sector's hazard laid out all the
+                                     # same (python -m infall --boss NAME); such a run sets no best score
     endless: bool = False            # the title's ENDLESS mode: past the fourth sector the sectors come round
                                      # again, with no win (sectors.wins)
     weapon: str | None = None        # a second weapon the run starts with (weapons.KEYS), its charges full, for

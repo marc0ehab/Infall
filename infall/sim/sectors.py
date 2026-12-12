@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .kinds import GIANT, ORBITER, SHADE
+from .kinds import ENEMY_NAMES, GIANT, ORBITER, SHADE
 
 
 @dataclass(frozen=True)
@@ -37,6 +37,8 @@ DEBRIS = Sector("debris", "THE DEBRIS BELT", boss=ORBITER)
 PULSAR = Sector("pulsar", "THE PULSAR", boss=SHADE)
 COMPANION = Sector("companion", "THE COMPANION", boss=GIANT)
 SECTORS = (QUIET, DEBRIS, PULSAR, COMPANION)     # the campaign's order; endless goes round them again
+BOSS_NAMES = tuple(ENEMY_NAMES[s.boss] for s in SECTORS if s.boss is not None)   # the campaign's bosses, in order
+                                                                                   # (python -m infall --boss NAME)
 
 WAVES_PER_SECTOR = 5    # a proposal the user judges in play. With 5, each sector's last wave is also a
                         # brute wave (waves.BRUTE_EVERY), so sector 1 is the classic game's waves 1-5
@@ -96,11 +98,21 @@ def boss_of(wave: int) -> int | None:
     return sector_of(wave).boss if closes_sector(wave) else None
 
 
+def sector_of_boss(name: str) -> int:
+    """The number of the campaign's sector that a boss (one of BOSS_NAMES) closes: where
+    python -m infall --boss NAME starts every run, at that sector's last wave (Tuning.start_at_boss)."""
+    for number, sector in enumerate(SECTORS, 1):
+        if sector.boss is not None and ENEMY_NAMES[sector.boss] == name:
+            return number
+    raise ValueError(f"no sector of the campaign has a boss called {name!r}")
+
+
 def counts_for_best(tuning) -> bool:
     """Whether a run with this Tuning may set a best score: not one started past the first sector
-    (python -m infall --sector N), which skipped part of the run, nor one that starts with a second
-    weapon (Tuning.weapon, --weapon), which a run has to earn, nor one with a rule's switch on
-    (Tuning.tear or Tuning.heat, --tear or --heat). The classic game has no sectors."""
+    (python -m infall --sector N) or at a boss (Tuning.start_at_boss, --boss), which skipped part of
+    the run, nor one that starts with a second weapon (Tuning.weapon, --weapon), which a run has to
+    earn, nor one with a rule's switch on (Tuning.tear or Tuning.heat, --tear or --heat). The classic
+    game has no sectors."""
     if tuning.tear or tuning.heat:
         return False
-    return tuning.weapon is None and (not tuning.campaign or tuning.start_sector <= 1)
+    return tuning.weapon is None and (not tuning.campaign or (tuning.start_sector <= 1 and not tuning.start_at_boss))

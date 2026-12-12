@@ -216,10 +216,13 @@ class Director:
 
     campaign: the waves come in sectors (sectors.py), with ("sector_start", n) just before a
     sector's first ("wave_start", wave), ("sector_clear", n) just after its last ("wave_clear",
-    wave), and a longer break between sectors. n is the run's sector number."""
+    wave), and a longer break between sectors. n is the run's sector number.
+
+    open_sector: the first wave opens its sector even when it is not the sector's first (a run
+    started at a boss, Tuning.start_at_boss), so the sector's hazard is laid out all the same."""
 
     def __init__(self, rng: np.random.Generator, arena_radius: float, first_wave: int = 1,
-                 size: float = 1.0, gap: float = 1.0, campaign: bool = False):
+                 size: float = 1.0, gap: float = 1.0, campaign: bool = False, open_sector: bool = False):
         self.rng = rng                       # the world's play generator: the only randomness allowed
         self.arena_radius = arena_radius
         self.size, self.gap = size, gap      # the difficulty's wave_size_scale and group_gap_scale
@@ -230,6 +233,7 @@ class Director:
         self.clock = 0.0                     # seconds since the current wave started
         self.events: list[tuple[str, int]] = []   # the last update's (kind, wave or sector number); kinds above
         self._queue: list[tuple[float, SpawnOrder]] = []
+        self._open = open_sector             # the next wave opens its sector, wherever in the sector it falls
 
     @property
     def pending(self) -> int:
@@ -250,8 +254,9 @@ class Director:
             boss = sectors.boss_of(self.wave) if self.campaign else None
             self._queue = plan_wave(self.wave, self.rng, self.arena_radius, self.size, self.gap, boss,
                                     self.campaign)
-            if self.campaign and sectors.wave_in_sector(self.wave) == 1:
+            if self.campaign and (sectors.wave_in_sector(self.wave) == 1 or self._open):
                 self.events.append(("sector_start", sectors.number_of(self.wave)))
+            self._open = False
             self.events.append(("wave_start", self.wave))
         self.clock += dt
         if self._queue and enemies_alive == 0 and self._queue[0][0] - self.clock > NO_DEAD_AIR:

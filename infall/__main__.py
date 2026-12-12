@@ -1,9 +1,11 @@
 """Start the game: python -m infall [--fullscreen] [--size WxH] [--plane-size N] [--mute] [--no-music]
-[--sound-ms MS] [--sector N] [--weapon pulse|lance] [--tear] [--heat]."""
+[--sound-ms MS] [--sector N] [--boss orbiter|shade|giant] [--weapon pulse|lance] [--tear] [--heat]."""
 from __future__ import annotations
 
 import argparse
 import sys
+
+from .sim import sectors     # plain Python, no OpenGL: the bosses' names for --boss
 
 
 def main() -> None:
@@ -25,6 +27,9 @@ def main() -> None:
     ap.add_argument("--sector", type=int, default=1, metavar="N",
                     help="start every run at sector N of the campaign (1-4, or more for endless), for trying "
                          "a later sector; such runs set no best score")
+    ap.add_argument("--boss", choices=sectors.BOSS_NAMES, default=None,
+                    help="start every run at this boss's wave, the last of its sector, with the sector's hazard "
+                         "laid out, for trying or showing one at once; such runs set no best score")
     ap.add_argument("--weapon", choices=("pulse", "lance"), default=None,
                     help="start every run with this second weapon, its charges full, for trying one; "
                          "such runs set no best score")
@@ -39,6 +44,9 @@ def main() -> None:
         ap.error("--sound-ms must be from 1 to 200")
     if args.sector < 1:
         ap.error("--sector starts at 1")
+    if args.boss is not None and args.sector != 1:
+        ap.error("--boss starts at its own sector: leave --sector out")
+    start_sector = sectors.sector_of_boss(args.boss) if args.boss is not None else args.sector
 
     import OpenGL
     OpenGL.ERROR_CHECKING = args.gl_checks     # must be set before OpenGL.GL is imported
@@ -70,10 +78,12 @@ def main() -> None:
         # only the real game keeps the title's choices; a smoke run is a test, and leaves them alone
         game = Game(window, width, height, plane_size=args.plane_size, seed=args.seed,
                     start_state=PLAYING if hidden else TITLE, sound=sound,
-                    settings_path=None if hidden else settings.PATH, start_sector=args.sector, weapon=args.weapon,
-                    tear=args.tear, heat=args.heat)
-        if args.sector > 1:
-            from .sim import sectors
+                    settings_path=None if hidden else settings.PATH, start_sector=start_sector, weapon=args.weapon,
+                    tear=args.tear, heat=args.heat, start_at_boss=args.boss is not None)
+        if args.boss is not None:
+            print(f"every run starts at the {args.boss}'s wave, wave {sectors.first_wave(start_sector + 1) - 1} "
+                  f"of sector {start_sector}, {sectors.at(start_sector).name}; these runs set no best score")
+        elif args.sector > 1:
             print(f"every run starts at sector {args.sector}, {sectors.at(args.sector).name} "
                   f"(wave {sectors.first_wave(args.sector)}); these runs set no best score")
         if args.weapon is not None:

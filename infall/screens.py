@@ -256,6 +256,9 @@ class Messages:
         # A sector opens and closes in the same step as a wave starts or is cleared: one banner
         # each time, the sector's, which names the wave or carries its points.
         opening = {sectors.first_wave(int(e.value)) for e in events if e.kind == "sector_start"}
+        # The wave a sector opens with: its first, or its last in a run started at its boss (--boss),
+        # whose wave then gets its own banner too, naming the boss
+        started = {sectors.number_of(int(e.value)): int(e.value) for e in events if e.kind == "wave_start"}
         closing = {sectors.first_wave(int(e.value) + 1) - 1: int(e.value) for e in events
                    if e.kind == "sector_clear" and not sectors.endless(int(e.value))}
         # A beaten boss is named by the boss killed among the same events (the Giant: World raises
@@ -274,7 +277,8 @@ class Messages:
                 self.boss = int(e.value)
             if k == "sector_start":
                 n = int(e.value)
-                self._banner(sectors.at(n).name, f"{sectors.label(n)}     WAVE {sectors.first_wave(n)}", WHITE, now)
+                opens = started.get(n, sectors.first_wave(n))
+                self._banner(sectors.at(n).name, f"{sectors.label(n)}     WAVE {opens}", WHITE, now)
                 if sectors.at(n) is sectors.COMPANION and not self.companion_seen:
                     self.companion_seen = True
                     self._tip(COMPANION_TIP, COMPANION_TIP_SUB, COMPANION_COLOUR, now)
